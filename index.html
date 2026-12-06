@@ -321,7 +321,7 @@
       <div class="wrap">
         <span class="pill">
           <span><span class="dot" aria-hidden="true"></span><span data-l="en">Windows desktop app</span><span data-l="pt">App desktop para Windows</span></span>
-          <span class="js-version">v0.22.2</span>
+          <span class="js-version">v0.23.3</span>
           <span data-l="en">No telemetry</span><span data-l="pt">Sem telemetria</span>
         </span>
         <h1>One Platform. Every Cluster. <span class="grad">Full Control.</span></h1>
@@ -405,8 +405,8 @@
           <article class="card">
             <div class="ico"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
             <h3><span data-l="en">Read-only when you need it</span><span data-l="pt">Somente leitura quando precisar</span></h3>
-            <p data-l="en">Mark a cluster read-only in TKontrol and the backend refuses every change to it, the terminal included. Actions and file copies go to a local audit log.</p>
-            <p data-l="pt">Marque um cluster como somente leitura no TKontrol e o backend recusa qualquer alteração nele, inclusive pelo terminal. Ações e cópias de arquivos vão para um log de auditoria local.</p>
+            <p data-l="en">Mark a cluster read-only in TKontrol and the backend refuses every change to it, the terminal included. Actions, terminal commands and file copies go to the local Audit.</p>
+            <p data-l="pt">Marque um cluster como somente leitura no TKontrol e o backend recusa qualquer alteração nele, inclusive pelo terminal. Ações, comandos do terminal e cópias de arquivos vão para a Auditoria local.</p>
           </article>
         </div>
       </div>
@@ -425,14 +425,16 @@
               <li>Azure details of an AKS cluster: versions, node pools, free subnet addresses, maintenance windows.</li>
               <li>Workloads, networking (Gateway API included), storage, configuration and access control.</li>
               <li>Live lists with a side panel, saved views and filters you can share as a link.</li>
-              <li>Relations map, Timeline of events and changes, and compare an object across clusters.</li>
+              <li>Nodes grouped by node pool.</li>
+              <li>Topology of how objects connect, Events (Now and History, kept locally for 24 hours or 7 days), and compare an object across clusters.</li>
             </ul>
             <ul data-l="pt">
               <li>Visão geral do cluster com saúde por regras documentadas, Pods com problema e CPU/memória pedidos, alocáveis e usados.</li>
               <li>Detalhes do Azure de um cluster AKS: versões, node pools, endereços livres das subnets, janelas de manutenção.</li>
               <li>Workloads, rede (com a Gateway API), armazenamento, configuração e controle de acesso.</li>
               <li>Listas ao vivo com painel lateral, visões salvas e filtros que você compartilha como link.</li>
-              <li>Mapa de relações, Timeline de eventos e mudanças, e comparação de um objeto entre clusters.</li>
+              <li>Nodes agrupados por node pool.</li>
+              <li>Topologia de como os objetos se ligam, Events (Agora e Histórico, guardado localmente por 24 horas ou 7 dias) e comparação de um objeto entre clusters.</li>
             </ul>
           </article>
           <article class="card">
@@ -443,6 +445,7 @@
               <li>Run a CronJob now, edit YAML with a diff, create objects from YAML.</li>
               <li>Restart and scale several workloads at once.</li>
               <li>See the equivalent <code>kubectl</code> command before you apply an action on one object.</li>
+              <li>Local Audit under <b>Settings › Audit</b>, with filters, pages, CSV and a retention period you choose; the bell in the header shows your latest actions.</li>
             </ul>
             <ul data-l="pt">
               <li>Escalar, reiniciar e voltar para uma revisão escolhida.</li>
@@ -450,21 +453,24 @@
               <li>Rodar um CronJob agora, editar YAML com diff, criar objetos a partir de YAML.</li>
               <li>Reiniciar e escalar vários workloads de uma vez.</li>
               <li>Ver o comando <code>kubectl</code> equivalente antes de aplicar uma ação num objeto.</li>
+              <li>Auditoria local em <b>Preferências › Auditoria</b>, com filtros, páginas, CSV e um período de retenção que você escolhe; o sino do cabeçalho mostra as suas últimas ações.</li>
             </ul>
           </article>
           <article class="card">
             <h3><svg aria-hidden="true"><use href="#i-terminal"/></svg><span data-l="en">Troubleshoot</span><span data-l="pt">Diagnosticar</span></h3>
             <ul data-l="en">
-              <li>Streaming logs with pause, filter and previous container; merged logs of a workload.</li>
+              <li>Streaming logs with pause, filter and previous container; merged logs of a workload, live from up to 50 Pods.</li>
               <li>Pod shell (Linux and Windows), port forwarding and file copy to and from a container.</li>
-              <li>Debug a Pod with an ephemeral container (busybox, netshoot or your own registry).</li>
+              <li>Debug a Pod with an ephemeral container (images from a catalog you keep in Settings, such as busybox, netshoot or Nano Server, or your own registry).</li>
+              <li><b>Cluster access</b>, in Settings: the identity the cluster recognizes, the credential type, the authorization model, the RBAC bindings that name you or your groups and an on-demand check equivalent to <code>kubectl auth can-i</code>.</li>
               <li>Diagnosis with the probable cause and the evidence for Pods, Deployments, nodes, Services and PVCs.</li>
               <li>Packet capture: tcpdump on Linux (PCAP), <code>netsh trace</code> on Windows nodes (ETL).</li>
             </ul>
             <ul data-l="pt">
-              <li>Logs ao vivo com pausa, filtro e container anterior; logs juntos de um workload.</li>
+              <li>Logs ao vivo com pausa, filtro e container anterior; logs juntos de um workload, ao vivo de até 50 Pods.</li>
               <li>Shell do Pod (Linux e Windows), port-forward e cópia de arquivos de e para o container.</li>
-              <li>Depurar um Pod com um container efêmero (busybox, netshoot ou o seu próprio registry).</li>
+              <li>Depurar um Pod com um container efêmero (imagens de um catálogo que você mantém em Preferências, como busybox, netshoot ou Nano Server, ou o seu próprio registry).</li>
+              <li><b>Acesso ao cluster</b>, em Preferências: a identidade que o cluster reconhece, o tipo de credencial, o modelo de autorização, os bindings de RBAC que citam você ou os seus grupos e um verificador sob demanda equivalente ao <code>kubectl auth can-i</code>.</li>
               <li>Diagnóstico com a causa provável e as evidências para Pods, Deployments, nodes, Services e PVCs.</li>
               <li>Captura de pacotes: tcpdump no Linux (PCAP), <code>netsh trace</code> em nodes Windows (ETL).</li>
             </ul>
@@ -475,26 +481,30 @@
               <li><b>Cluster Health</b> with Popeye and Polaris.</li>
               <li><b>Security Center</b> with Trivy and KubeLinter.</li>
               <li><b>Upgrade Advisor</b> with Pluto and Kubeconform, plus Azure checks: quota, subnet capacity, maintenance windows and locks.</li>
-              <li><b>Resource Optimization</b>, read only: resources that seem unused, node pool spare capacity and, when a Prometheus already runs in your cluster, requests and limits against observed usage.</li>
+              <li><b>Metrics</b>: CPU, memory, network and disk history of nodes, workloads and Pods, with trend and forecast, read from the Prometheus your cluster already uses.</li>
+              <li><b>Resource Optimization</b>, read only: resources that seem unused, node pool spare capacity and, when a Prometheus already exists, requests and limits against observed usage, with a cost estimate from Azure list prices.</li>
               <li>The scanners ship inside the installer, run on your machine and install nothing in your clusters.</li>
             </ul>
             <ul data-l="pt">
               <li><b>Cluster Health</b> com Popeye e Polaris.</li>
               <li><b>Security Center</b> com Trivy e KubeLinter.</li>
               <li><b>Upgrade Advisor</b> com Pluto e Kubeconform, mais verificações do Azure: cota, capacidade das subnets, janelas de manutenção e locks.</li>
-              <li><b>Resource Optimization</b>, só leitura: recursos que parecem sem uso, folga dos node pools e, quando já existe um Prometheus no cluster, requests e limits contra o uso observado.</li>
+              <li><b>Metrics</b>: histórico de CPU, memória, rede e disco de nodes, workloads e Pods, com tendência e previsão, lido do Prometheus que o cluster já usa.</li>
+              <li><b>Resource Optimization</b>, só leitura: recursos que parecem sem uso, folga dos node pools e, quando já existe um Prometheus, requests e limits contra o uso observado, com uma estimativa de custo pelos preços de tabela do Azure.</li>
               <li>Os scanners vêm no instalador, rodam na sua máquina e não instalam nada nos clusters.</li>
             </ul>
           </article>
           <article class="card wide">
             <h3><svg aria-hidden="true"><use href="#i-layers"/></svg><span data-l="en">Several clusters, search and keyboard</span><span data-l="pt">Vários clusters, busca e teclado</span></h3>
             <ul data-l="en">
-              <li>Switch clusters from the header, or open a cluster in a window of its own.</li>
+              <li>Switch clusters from the header, pin the ones you use most next to the menu, or open a cluster in a window of its own.</li>
+              <li>Choose one or several namespaces at once.</li>
               <li>Global search (<kbd>Ctrl</kbd>+<kbd>K</kbd>) finds pages and objects of 12 kinds, and acts on them: open, YAML, logs, terminal, copy <code>kubectl get</code>.</li>
               <li>Keyboard first: <kbd>g</kbd> + a letter goes to a page, <kbd>J</kbd>/<kbd>K</kbd> move through rows, <kbd>.</kbd> opens a row's actions, <kbd>?</kbd> lists every shortcut.</li>
             </ul>
             <ul data-l="pt">
-              <li>Troque de cluster pelo cabeçalho ou abra um cluster numa janela própria.</li>
+              <li>Troque de cluster pelo cabeçalho, fixe os mais usados ao lado do menu ou abra um cluster numa janela própria.</li>
+              <li>Escolha um ou vários namespaces de uma vez.</li>
               <li>A busca global (<kbd>Ctrl</kbd>+<kbd>K</kbd>) encontra páginas e objetos de 12 tipos e age sobre eles: abrir, YAML, logs, terminal, copiar <code>kubectl get</code>.</li>
               <li>Teclado primeiro: <kbd>g</kbd> + uma letra vai a uma página, <kbd>J</kbd>/<kbd>K</kbd> andam pelas linhas, <kbd>.</kbd> abre as ações da linha, <kbd>?</kbd> lista todos os atalhos.</li>
             </ul>
@@ -518,7 +528,7 @@
             <figcaption><span data-l="en">Compare an object with another, in this cluster or another.</span><span data-l="pt">Compare um objeto com outro, neste cluster ou em outro.</span></figcaption>
           </figure>
           <figure>
-            <img src="images/search.png" loading="lazy" width="1440" height="900" alt="The global search showing Pods, a StatefulSet and a PVC" data-alt-pt="A busca global mostrando Pods, um StatefulSet e um PVC">
+            <img src="images/search.png" loading="lazy" width="1440" height="900" alt="The global search showing Pods, Deployments, a Job, a Service and a PVC" data-alt-pt="A busca global mostrando Pods, Deployments, um Job, um Service e um PVC">
             <figcaption><span data-l="en">Search objects of 12 kinds and act on them.</span><span data-l="pt">Busque objetos de 12 tipos e aja sobre eles.</span></figcaption>
           </figure>
           <figure>
@@ -552,6 +562,9 @@
           <ul data-l="en">
             <li>your clusters;</li>
             <li>Azure Resource Manager and Microsoft sign-in, when you discover AKS clusters, open the Azure details or run the Azure checks;</li>
+            <li>Azure Monitor managed Prometheus (<code>*.prometheus.monitor.azure.com</code>), when Metrics or Resource Optimization read it;</li>
+            <li>the Azure prices API (<code>prices.azure.com</code>), for the Resource Optimization cost estimate;</li>
+            <li>Microsoft Graph, with your group identifiers only, to show their names in Cluster access;</li>
             <li>GitHub Releases, for the update check, which you can turn off;</li>
             <li>the Trivy vulnerability database and your image registries, in a Security Center scan;</li>
             <li>the Kubeconform schemas, in an Upgrade Advisor scan.</li>
@@ -559,6 +572,9 @@
           <ul data-l="pt">
             <li>os seus clusters;</li>
             <li>o Azure Resource Manager e o login da Microsoft, quando você descobre clusters AKS, abre os Detalhes do Azure ou faz as verificações do Azure;</li>
+            <li>o Prometheus gerenciado do Azure Monitor (<code>*.prometheus.monitor.azure.com</code>), quando a Metrics ou a Resource Optimization o leem;</li>
+            <li>a API de preços do Azure (<code>prices.azure.com</code>), para a estimativa de custo da Resource Optimization;</li>
+            <li>o Microsoft Graph, só com os identificadores dos seus grupos, para mostrar os nomes deles em Acesso ao cluster;</li>
             <li>o GitHub Releases, para procurar atualizações, o que pode ser desligado;</li>
             <li>a base de vulnerabilidades do Trivy e os seus registries de imagens, numa análise do Security Center;</li>
             <li>os schemas do Kubeconform, numa análise do Upgrade Advisor.</li>
@@ -700,7 +716,7 @@ Get-FileHash .\TKontrol_<span class="js-ver">&lt;version&gt;</span>_x64-setup.ex
         <div class="cta">
           <a class="btn btn-primary js-download" href="https://github.com/tmzrocha/tkontrol-releases/releases/latest">
             <svg aria-hidden="true"><use href="#i-download"/></svg>
-            <span><span data-l="en">Download TKontrol</span><span data-l="pt">Baixar o TKontrol</span> <small class="js-version">v0.22.2</small></span>
+            <span><span data-l="en">Download TKontrol</span><span data-l="pt">Baixar o TKontrol</span> <small class="js-version">v0.23.3</small></span>
           </a>
           <a class="btn btn-ghost" href="https://github.com/tmzrocha/tkontrol-releases/releases">
             <svg aria-hidden="true"><use href="#i-github"/></svg>

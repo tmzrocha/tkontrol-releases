@@ -61,7 +61,7 @@ Ele acessa os clusters com o seu próprio kubeconfig, então é o RBAC do cluste
   - As operações nas telas do TKontrol (escalar, reiniciar, rollback, excluir, drenar, editar YAML…) conferem primeiro a sua permissão no RBAC e podem ser simuladas no servidor (dry run) antes de aplicar.
   - Excluir e drenar, e qualquer ação num cluster de produção, pedem confirmação numa segunda tela com a ação, o objeto, o namespace e o cluster, com o selo PRD.
   - O terminal `kubectl` integrado tem regra própria: num cluster de produção, um comando que pode alterá-lo só roda depois de você digitar o nome do cluster.
-  - Ações, comandos do terminal e cópias de arquivos vão para um log de auditoria local. Um cluster pode ser marcado como somente leitura no TKontrol, que então recusa qualquer alteração nele, inclusive pelo terminal.
+  - Ações, comandos do terminal e cópias de arquivos vão para a Auditoria local. Um cluster pode ser marcado como somente leitura no TKontrol, que então recusa qualquer alteração nele, inclusive pelo terminal.
 - **Dados honestos.** Na visão geral e na tela Clusters, uma contagem que não pôde ser lida (sem permissão, tempo esgotado) aparece como "não lido", e não como zero. Sem a Metrics API, o TKontrol diz que o uso está indisponível, em vez de inventar números.
 - **Rápido em clusters grandes.** Quando as suas permissões deixam acompanhar o cluster (watch), um cache mantém as listas ao vivo sem consultas repetidas, e a busca global lê os nomes dele, sem baixar listas inteiras.
 - **Privado.** Sem telemetria. As credenciais ficam criptografadas, e o backend do app só escuta na sua própria máquina.
@@ -85,7 +85,8 @@ Ele acessa os clusters com o seu próprio kubeconfig, então é o RBAC do cluste
 - **Controle de acesso e mais:** ServiceAccounts, Roles e bindings, namespaces, nodes e eventos; releases Helm e custom resources, só leitura.
 - **Listas:** listas ao vivo, um painel lateral para examinar um objeto sem sair da lista, visões salvas e filtros que podem ser compartilhados como link.
 - **Páginas de objeto:** links do Pod para o node, o dono, a ServiceAccount, os ConfigMaps, os Secrets e os PVCs.
-- **Mapa de relações e Timeline.** A Timeline junta eventos e alterações. O TKontrol a guarda localmente, por 24 horas ou 7 dias, enquanto um cluster está aberto.
+- **Nodes:** a lista pode ser agrupada por node pool.
+- **Topologia e Events.** A Topologia mostra como os objetos se ligam. Events tem os modos Agora e Histórico; o Histórico junta eventos e alterações e fica guardado localmente, por 24 horas ou 7 dias, enquanto um cluster está aberto.
 - **Comparar um objeto** com outro do mesmo tipo, no mesmo cluster ou em outro, sem os campos em que todo objeto difere (`managedFields`, `resourceVersion`, `uid`…).
 
 </details>
@@ -101,7 +102,7 @@ Ele acessa os clusters com o seu próprio kubeconfig, então é o RBAC do cluste
   - reiniciar e escalar vários workloads de uma vez.
 - **Cada uma dessas operações** confere primeiro a sua permissão no RBAC e pode ser simulada no servidor (dry run) antes de aplicar. Excluir e drenar, e qualquer alteração num cluster de produção, pedem confirmação numa segunda tela. O diálogo de uma ação num objeto mostra o comando `kubectl` equivalente para copiar; a edição de YAML e as exclusões em lote, não.
 - **No terminal integrado**, o `kubectl` roda os comandos que o seu RBAC permite, preso ao cluster selecionado: recusa `kubectl config`, plugins, `kubectl proxy` e as opções que trocam o destino ou a credencial (`--kubeconfig`, `--context` de outro cluster, `--server`, `--token`, `--user`…). Num cluster de produção, um comando que pode alterá-lo só roda depois de você digitar o nome do cluster. Cada comando é auditado: o subcomando e o resultado, nunca os argumentos ou a saída.
-- **Auditoria:** as alterações feitas nas telas, os comandos do terminal e as cópias de arquivos vão para um log de auditoria local.
+- **Auditoria:** as alterações feitas nas telas, os comandos do terminal e as cópias de arquivos vão para a Auditoria local, em **Preferências › Auditoria**, com filtros, páginas, CSV e um período de retenção que você escolhe. O sino do cabeçalho mostra as suas últimas ações, com o resultado e um link para o objeto.
 - **Marca de somente leitura:** um cluster pode ser marcado como somente leitura no TKontrol, e o backend recusa qualquer alteração nele, inclusive pelo terminal.
 
 </details>
@@ -111,10 +112,11 @@ Ele acessa os clusters com o seu próprio kubeconfig, então é o RBAC do cluste
 
 - Logs:
   - em tempo real, com pausa, filtro, contêiner anterior e download;
-  - logs juntos de um Deployment, StatefulSet, DaemonSet ou Job.
+  - logs juntos de um Deployment, StatefulSet, DaemonSet ou Job, ao vivo de até 50 Pods.
 - Um terminal `kubectl` preso ao cluster selecionado, shell no Pod (Linux e Windows) e port-forward.
 - Copiar arquivos de e para um contêiner (Linux e Windows).
-- Depurar um Pod com um contêiner efêmero, com imagens como busybox ou netshoot, ou do seu próprio registry.
+- Depurar um Pod com um contêiner efêmero, com as imagens de um catálogo que você mantém em Preferências (busybox, netshoot, Nano Server…) ou uma do seu próprio registry.
+- **Acesso ao cluster**, em Preferências: a identidade que o cluster reconhece, o tipo de credencial (certificado, token, kubelogin…), o modelo de autorização, os RoleBindings e ClusterRoleBindings que citam você ou os seus grupos e o resultado de operações comuns, com um verificador sob demanda equivalente ao `kubectl auth can-i`.
 - Diagnóstico com a causa provável e as evidências para Pods, Deployments, nodes, Services e PVCs.
 - Captura de pacotes:
   - Pods e nodes Linux com tcpdump, salvo em PCAP;
@@ -130,14 +132,16 @@ Os scanners vêm no instalador, rodam na sua máquina e não instalam nada nos c
 - **Saúde do cluster**, com Popeye e Polaris.
 - **Central de segurança**, com Trivy (vulnerabilidades de imagens) e KubeLinter.
 - **Assistente de upgrade** para a próxima versão do Kubernetes, com Pluto e Kubeconform. Também pode fazer verificações no Azure: cota, capacidade da subnet, janelas de manutenção e locks.
-- **Otimização de recursos**, só leitura: recursos que parecem sem uso, a capacidade sobrando nos node pools e, quando já existe um Prometheus no seu cluster, requests e limits comparados com o uso observado. O Prometheus é lido pelo API server, e o TKontrol não altera nem exclui nada a partir de uma análise.
+- **Metrics:** histórico de CPU, memória, rede e disco de nodes, workloads e Pods, com tendência e previsão, lido do Prometheus que o cluster já usa (pelo API server ou no Azure Monitor).
+- **Otimização de recursos**, só leitura: recursos que parecem sem uso, a capacidade sobrando nos node pools e, quando já existe um Prometheus, requests e limits comparados com o uso observado, com uma estimativa de custo pelos preços de tabela do Azure. O TKontrol não altera nem exclui nada a partir de uma análise.
 
 </details>
 
 <details>
 <summary><b>Vários clusters, busca e teclado</b></summary>
 
-- Troque de cluster pelo cabeçalho, abra um cluster numa janela própria e compare objetos entre clusters.
+- Troque de cluster pelo cabeçalho, fixe os mais usados numa faixa ao lado do menu, abra um cluster numa janela própria e compare objetos entre clusters.
+- Escolha um ou vários namespaces de uma vez.
 - A busca global (<kbd>Ctrl</kbd>+<kbd>K</kbd>):
   - acha páginas e os objetos de 12 tipos;
   - age sobre o que acha: abrir, YAML, logs e terminal de um Pod, copiar o `kubectl get`;
@@ -158,7 +162,7 @@ Os scanners vêm no instalador, rodam na sua máquina e não instalam nada nos c
     <td>Compare um objeto com outro, neste cluster ou em outro.</td>
   </tr>
   <tr>
-    <td width="50%"><img alt="A busca global mostrando Pods, um StatefulSet e um PVC" src="images/search.png"></td>
+    <td width="50%"><img alt="A busca global mostrando Pods, Deployments, um Job, um Service e um PVC" src="images/search.png"></td>
     <td width="50%"><img alt="A página de um Pod com links para a ServiceAccount e os volumes" src="images/pod.png"></td>
   </tr>
   <tr>
@@ -177,7 +181,7 @@ Os scanners vêm no instalador, rodam na sua máquina e não instalam nada nos c
    | Arquivo | Quando usar |
    |---|---|
    | `TKontrol_<versão>_x64-setup.exe` (cerca de 99 MB) | **Recomendado.** Instala para o seu usuário, não pede permissão de administrador e se atualiza pelo próprio app. |
-   | `TKontrol_<versão>_x64_en-US.msi` (cerca de 143 MB) | Para distribuição pela TI (Intune, Política de Grupo). |
+   | `TKontrol_<versão>_x64_en-US.msi` (cerca de 140 MB) | Para distribuição pela TI (Intune, Política de Grupo). |
 
 3. Execute. Os instaladores ainda não têm assinatura Authenticode, então o SmartScreen do Windows pode mostrar "O Windows protegeu o computador". Escolha **Mais informações → Executar assim mesmo**.
 4. Abra o **TKontrol** pelo Menu Iniciar.
@@ -235,14 +239,17 @@ Cada contexto importado é guardado à parte, criptografado. O TKontrol acompanh
 - **Sem telemetria.** Nenhum dado de uso, relatório de falha ou identificador é coletado ou enviado. O TKontrol só se conecta a:
   - os seus clusters;
   - o Azure Resource Manager e o login da Microsoft, quando você descobre clusters AKS, abre os Detalhes do Azure ou faz as verificações do Azure;
+  - o Prometheus gerenciado do Azure Monitor (`*.prometheus.monitor.azure.com`), quando a Metrics ou a Otimização de recursos o leem;
+  - a API de preços do Azure (`prices.azure.com`), para a estimativa de custo da Otimização de recursos;
+  - o Microsoft Graph, só com os identificadores dos seus grupos, para mostrar os nomes deles em Acesso ao cluster;
   - o GitHub Releases, para procurar atualizações, o que pode ser desligado;
   - a base de vulnerabilidades do Trivy e os seus registries de imagens, numa análise da Central de segurança;
   - os schemas do Kubeconform, numa análise do Assistente de upgrade.
 - **Dados locais.** `%AppData%\TKontrol` guarda:
   - os clusters cadastrados e as credenciais criptografadas;
-  - o log de auditoria;
+  - a Auditoria local, sem limite de tempo por padrão (o período e a limpeza ficam em **Preferências › Geral**);
   - os resultados das análises;
-  - o histórico da Timeline, 7 dias por padrão.
+  - o histórico de Events, 7 dias por padrão.
 
   O desinstalador só apaga esses dados se você marcar **Delete the application data**.
 
