@@ -131,7 +131,7 @@ Os scanners vêm no instalador, rodam na sua máquina e não instalam nada nos c
 
 - **Saúde do cluster**, com Popeye e Polaris.
 - **Central de segurança**, com Trivy (vulnerabilidades de imagens) e KubeLinter.
-- **Assistente de upgrade** para a próxima versão do Kubernetes, com Pluto e Kubeconform. Também pode fazer verificações no Azure: cota, capacidade da subnet, janelas de manutenção e locks.
+- **Assistente de upgrade** para a próxima versão do Kubernetes, com o Kubeconform e uma tabela própria de APIs depreciadas e removidas. Também pode fazer verificações no Azure: cota, capacidade da subnet, janelas de manutenção e locks.
 - **Metrics:** histórico de CPU, memória, rede e disco de nodes, workloads e Pods, com tendência e previsão, lido do Prometheus que o cluster já usa (pelo API server ou no Azure Monitor).
 - **Otimização de recursos**, só leitura: recursos que parecem sem uso, a capacidade sobrando nos node pools e, quando já existe um Prometheus, requests e limits comparados com o uso observado, com uma estimativa de custo pelos preços de tabela do Azure. O TKontrol não altera nem exclui nada a partir de uma análise.
 
@@ -305,7 +305,7 @@ Abra uma [issue](https://github.com/tmzrocha/tkontrol-releases/issues) com:
 
 ## Licença
 
-O TKontrol ainda não tem uma licença publicada; até lá, todos os direitos são reservados ao autor. Os scanners empacotados (Popeye, Polaris, Trivy, KubeLinter, Pluto e Kubeconform) seguem as próprias licenças, que acompanham o app.
+O TKontrol ainda não tem uma licença publicada; até lá, todos os direitos são reservados ao autor. Os scanners empacotados (Popeye, Polaris, Trivy, KubeLinter e Kubeconform) seguem as próprias licenças, que acompanham o app.
 
 Kubernetes é marca registrada da The Linux Foundation. Azure, AKS e Windows são marcas da Microsoft. O TKontrol não é afiliado a nenhuma delas nem endossado por elas.
 
