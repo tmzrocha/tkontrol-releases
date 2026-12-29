@@ -20,7 +20,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/overview-dark.png">
-  <img alt="TKontrol showing the overview of a cluster: health, nodes, Pods with problems, Deployments and resource usage" src="images/overview-light.png">
+  <img alt="TKontrol showing the overview of a cluster: what needs attention and the health of nodes, Pods, Deployments and namespaces" src="images/overview-light.png">
 </picture>
 
 TKontrol is a Windows desktop app to see, operate and troubleshoot Kubernetes clusters. It is built around the way teams run Azure Kubernetes Service (AKS):
@@ -58,10 +58,15 @@ It talks to your clusters with your own kubeconfig, so your cluster's RBAC decid
   - It discovers the AKS clusters of your Azure subscription.
   - It handles Linux and Windows nodes, down to the shell and file copy in Windows containers.
 - **Careful in production.**
-  - The operations on TKontrol's screens (scale, restart, rollback, delete, drain, YAML edits…) check your RBAC permission first and can be simulated on the server (dry run) before you apply them.
+  - The operations on TKontrol's screens (scale, restart, rollback, delete, drain, edits…) check your RBAC permission first and can be simulated on the server (dry run) before you apply them.
   - Deletes and drains, and any action on a production cluster, ask for confirmation in a second step that shows the action, the object, the namespace and the cluster, with a PRD badge.
   - The integrated `kubectl` terminal has its own rule: on a production cluster, a command that may change it runs only after you type the cluster's name.
   - Actions, terminal commands and file copies go to the local Audit. A cluster can be marked read-only in TKontrol, which then refuses every change to it, the terminal included.
+- **Edits you can review and undo.**
+  - You edit with a form or in YAML, on the same draft: Deployments, StatefulSets, DaemonSets, CronJobs, Jobs, HPAs, PDBs, Services and Ingresses.
+  - Before you apply, the cluster validates the change without saving it, and the review shows the impact, the differences and what may undo the change: Helm, Argo CD, Flux or AKS itself.
+  - If the object changed in the cluster while you were editing, **Resolve** joins both versions and asks only about the fields in conflict.
+  - **Undo edit**, in the Audit, opens the editor with the previous values. The Audit never keeps the values of environment variables, commands, ConfigMaps or Secrets, so those edits cannot be undone.
 - **Honest data.** On the overview and the Clusters page, a count that could not be read (no permission, timeout) shows as "not read", not as zero. When the Metrics API is missing, TKontrol says usage is unavailable instead of making up numbers.
 - **Fast on large clusters.** When your permissions allow watching the cluster, a watch cache keeps the lists live without polling, and the global search reads names from it instead of downloading whole lists.
 - **Private.** No telemetry. Credentials are encrypted at rest, and the app's backend only listens on your own machine.
@@ -85,8 +90,10 @@ It talks to your clusters with your own kubeconfig, so your cluster's RBAC decid
 - **Access control and more:** ServiceAccounts, Roles and bindings, namespaces, nodes and events; Helm releases and custom resources, read-only.
 - **Lists:** live lists, a side panel to inspect an object without leaving the list, saved views and filters you can share as a link.
 - **Object pages:** links from a Pod to its node, owner, ServiceAccount, ConfigMaps, Secrets and claims.
+- **Configuration tab:** what matters in each kind: the Pods of a StatefulSet with their volumes, the nodes a DaemonSet covers, the next runs of a CronJob, the Pods a Service reaches, and the Services and Secrets an Ingress points to that do not exist.
 - **Nodes:** the list can be grouped by node pool.
-- **Topology and Events.** The Topology shows how objects connect. Events has the Recent events and History modes; History joins events and changes, recorded while a cluster is open and kept on your computer for 7 days.
+- **Topology:** how the objects of a namespace connect, by application or object by object, with the health of each application and the broken references. You can scale, restart and edit the YAML from the map.
+- **Events:** the **Recent events** mode checks whether the problem behind the main Pod and node warnings is still there; the **History** mode joins events and changes, recorded while a cluster is open and kept on your computer for 7 days.
 - **Compare an object** with another of the same kind, in the same cluster or another one, without the fields every object differs in (`managedFields`, `resourceVersion`, `uid`…).
 
 </details>
@@ -96,11 +103,14 @@ It talks to your clusters with your own kubeconfig, so your cluster's RBAC decid
 
 - **Changes:**
   - scale, restart and roll back to a chosen revision;
-  - delete, cordon, uncordon, and drain (with a plan that respects PDBs);
+  - edit with a form or in YAML, with a review before you apply, and create objects from YAML;
+  - change, add and remove the keys of ConfigMaps and Secrets without opening the YAML;
+  - expand the volumes of a StatefulSet (when the StorageClass allows it) and restart one of its Pods;
+  - delete, cordon, uncordon, and drain (with a plan that respects PDBs and warns about volumes tied to the node);
   - run a CronJob now;
-  - edit YAML with a diff, and create objects from YAML;
-  - restart and scale several workloads at once.
-- **Each of these operations** checks your RBAC permission first and can be simulated on the server (dry run) before you apply it. Deletes and drains, and every change on a production cluster, ask for confirmation in a second step. The dialog of an action on one object shows the equivalent `kubectl` command to copy; YAML edits and bulk deletes don't.
+  - restart and scale several workloads at once;
+  - undo an edit from the Audit, when it kept the previous values.
+- **Each of these operations** checks your RBAC permission first and can be simulated on the server (dry run) before you apply it. Deletes and drains, and every change on a production cluster, ask for confirmation in a second step. Most dialogs show the equivalent `kubectl` command to copy; edits, volume expansion, the restart of a single Pod and bulk deletes don't.
 - **In the integrated terminal**, `kubectl` runs the commands your RBAC allows, bound to the selected cluster: it refuses `kubectl config`, plugins, `kubectl proxy` and the flags that change the target or the credentials (`--kubeconfig`, `--context` of another cluster, `--server`, `--token`, `--user`…). On a production cluster, a command that may change it runs only after you type the cluster's name. Each command is audited: the subcommand and its result, never its arguments or output.
 - **Audit:** the changes made on the screens, the terminal commands and the file copies go to the local Audit, under **Settings › Audit**, with filters, pages, CSV and a retention period you choose. The bell in the header shows your latest actions, with the result and a link to the object.
 - **Read-only mark:** a cluster can be marked read-only in TKontrol, and the backend refuses every change to it, the terminal included.
@@ -162,8 +172,8 @@ The scanners ship inside the installer, run on your machine and install nothing 
     <td>Compare an object with another, in this cluster or another.</td>
   </tr>
   <tr>
-    <td width="50%"><img alt="The global search showing Pods, Deployments, a Job, a Service and a PVC" src="images/search.png"></td>
-    <td width="50%"><img alt="A Pod's page with links to its ServiceAccount and volumes" src="images/pod.png"></td>
+    <td width="50%"><img alt="The global search showing Pods, Deployments, a Service, a namespace, a Job and a PVC" src="images/search.png"></td>
+    <td width="50%"><img alt="A Pod's page with links to its node, ServiceAccount and Deployment" src="images/pod.png"></td>
   </tr>
   <tr>
     <td>Search objects of 12 kinds and act on them.</td>
@@ -248,6 +258,7 @@ Each imported context is stored on its own, encrypted. TKontrol follows the chan
 - **Local data.** `%AppData%\TKontrol` holds:
   - the registered clusters and the encrypted credentials;
   - the local Audit, with no time limit by default (the period and the clearing are in **Settings › General**);
+  - in the record of an edit, the previous values of the fields it changed, so that you can undo it, but never the values of environment variables, commands, ConfigMaps or Secrets;
   - scan results;
   - the Events history, 7 days by default.
 
