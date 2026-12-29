@@ -86,7 +86,7 @@ It talks to your clusters with your own kubeconfig, so your cluster's RBAC decid
 - **Lists:** live lists, a side panel to inspect an object without leaving the list, saved views and filters you can share as a link.
 - **Object pages:** links from a Pod to its node, owner, ServiceAccount, ConfigMaps, Secrets and claims.
 - **Nodes:** the list can be grouped by node pool.
-- **Topology and Events.** The Topology shows how objects connect. Events has the Now and History modes; History joins events and changes and is kept locally, for 24 hours or 7 days, while a cluster is open.
+- **Topology and Events.** The Topology shows how objects connect. Events has the Recent events and History modes; History joins events and changes, recorded while a cluster is open and kept on your computer for 7 days.
 - **Compare an object** with another of the same kind, in the same cluster or another one, without the fields every object differs in (`managedFields`, `resourceVersion`, `uid`…).
 
 </details>
@@ -235,7 +235,7 @@ Each imported context is stored on its own, encrypted. TKontrol follows the chan
   - never shown again or written to logs.
 - **Data folder:** credentials and the encryption key stay in `%AppData%\TKontrol`, outside OneDrive.
 - **Local only.** The app's backend listens on a random port of `127.0.0.1`, protected by a session token created at each start.
-- **Secrets.** Lists, details and the YAML view never receive Secret values. You can reveal one key at a time, if the cluster's RBAC allows it; it hides again after 30 seconds. The YAML editor refuses Secrets. The integrated terminal runs `kubectl` with your RBAC, so it shows what `kubectl` would show.
+- **Secrets.** Lists, details and the YAML view never receive Secret values. You can reveal one key at a time, if the cluster's RBAC allows it; it hides again after 30 seconds. The YAML editor refuses Secrets; **Edit keys** changes their keys and loads a current value only if you ask for it. The integrated terminal runs `kubectl` with your RBAC, so it shows what `kubectl` would show.
 - **No telemetry.** No usage data, crash report or identifier is collected or sent. TKontrol only connects to:
   - your clusters;
   - Azure Resource Manager and Microsoft sign-in, when you discover AKS clusters, open the Azure details or run the Azure checks;

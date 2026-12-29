@@ -86,7 +86,7 @@ Ele acessa os clusters com o seu próprio kubeconfig, então é o RBAC do cluste
 - **Listas:** listas ao vivo, um painel lateral para examinar um objeto sem sair da lista, visões salvas e filtros que podem ser compartilhados como link.
 - **Páginas de objeto:** links do Pod para o node, o dono, a ServiceAccount, os ConfigMaps, os Secrets e os PVCs.
 - **Nodes:** a lista pode ser agrupada por node pool.
-- **Topologia e Events.** A Topologia mostra como os objetos se ligam. Events tem os modos Agora e Histórico; o Histórico junta eventos e alterações e fica guardado localmente, por 24 horas ou 7 dias, enquanto um cluster está aberto.
+- **Topologia e Events.** A Topologia mostra como os objetos se ligam. Events tem os modos Eventos recentes e Histórico; o Histórico junta eventos e alterações, gravados enquanto um cluster está aberto e guardados no seu computador por 7 dias.
 - **Comparar um objeto** com outro do mesmo tipo, no mesmo cluster ou em outro, sem os campos em que todo objeto difere (`managedFields`, `resourceVersion`, `uid`…).
 
 </details>
@@ -235,7 +235,7 @@ Cada contexto importado é guardado à parte, criptografado. O TKontrol acompanh
   - nunca mostradas de novo nem gravadas em logs.
 - **Pasta de dados:** as credenciais e a chave que as protege ficam em `%AppData%\TKontrol`, fora do OneDrive.
 - **Só local.** O backend do app escuta numa porta aleatória de `127.0.0.1`, protegido por um token de sessão criado a cada abertura.
-- **Secrets.** Listas, detalhes e YAML nunca recebem os valores dos Secrets. Você pode revelar uma chave por vez, se o RBAC do cluster permitir; ela some de novo depois de 30 segundos. O editor de YAML recusa Secrets. O terminal integrado roda o `kubectl` com o seu RBAC, então mostra o que o `kubectl` mostraria.
+- **Secrets.** Listas, detalhes e YAML nunca recebem os valores dos Secrets. Você pode revelar uma chave por vez, se o RBAC do cluster permitir; ela some de novo depois de 30 segundos. O editor de YAML recusa Secrets; **Editar chaves** altera as chaves deles e só carrega um valor atual se você pedir. O terminal integrado roda o `kubectl` com o seu RBAC, então mostra o que o `kubectl` mostraria.
 - **Sem telemetria.** Nenhum dado de uso, relatório de falha ou identificador é coletado ou enviado. O TKontrol só se conecta a:
   - os seus clusters;
   - o Azure Resource Manager e o login da Microsoft, quando você descobre clusters AKS, abre os Detalhes do Azure ou faz as verificações do Azure;
